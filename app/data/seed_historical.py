@@ -67,8 +67,8 @@ EVENT_TEMPLATES: list[tuple[str, str, str, int, float]] = [
 ]
 
 
-def seed_database_if_empty(db: Session) -> dict[str, int]:
-    """Seed currency pairs, news sources, historical/demo news & aligned FX prices."""
+def seed_database_if_empty(db: Session, total_events: int = 120) -> dict[str, int]:
+    """Seed currency pairs, news sources, historical/demo news & aligned FX prices (low-RAM batched)."""
     existing_articles = db.query(NewsArticle).count()
     if existing_articles >= 50:
         return {"articles": existing_articles, "prices": db.query(HistoricalPrice).count()}
@@ -103,10 +103,9 @@ def seed_database_if_empty(db: Session) -> dict[str, int]:
             db.flush()
         source_objs[name] = src
 
-    # 3. Generate deterministic chronological timeline (320 historical events over ~320 days + demo events)
+    # 3. Generate deterministic chronological timeline
     rng = np.random.default_rng(42)
     base_start = datetime(2025, 1, 10, 12, 0, tzinfo=timezone.utc)
-    total_events = 320
 
     # Maintain running prices for each pair
     prices_state: dict[str, float] = {sym: init_p for sym, _, _, _, _, init_p in PAIRS_META}

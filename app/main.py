@@ -26,20 +26,30 @@ logger = logging.getLogger(__name__)
 STATIC_DIR = Path(__file__).resolve().parent / "static"
 
 
-@asynccontextmanager
-async def lifespan(_app: FastAPI):
-    setup_logging(settings.LOG_LEVEL)
-    init_db()
+def _background_bootstrap() -> None:
+    """Run DB seeding and initial ML training in background so Uvicorn binds $PORT immediately."""
+    import gc
     db = SessionLocal()
     try:
-        seed_database_if_empty(db)
+        seed_database_if_empty(db, total_events=120)
         if db.query(ModelVersion).count() == 0:
-            logger.info("Running initial chronological ML training & backtest...")
+            logger.info("Running initial chronological ML training & backtest in background...")
             run_model_experiments_and_backtest(db, horizon="1h", seed_audit_predictions=True)
+            gc.collect()
+    except Exception as exc:
+        logger.warning("Background bootstrap warning: %s", exc)
     finally:
         db.close()
+
+
+@asynccontextmanager
+async def lifespan(_app: FastAPI):
+    import threading
+    setup_logging(settings.LOG_LEVEL)
+    init_db()
+    threading.Thread(target=_background_bootstrap, daemon=True).start()
     live_tick_engine.step_1s()
-    logger.info("ForexNews AI started in %s mode", settings.APP_MODE)
+    logger.info("ForexNews AI started in %s mode (instant port bind)", settings.APP_MODE)
     yield
 
 
