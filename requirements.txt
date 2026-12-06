@@ -12,6 +12,7 @@ scipy>=1.11.4
 vaderSentiment>=3.3.2
 feedparser>=6.0.10
 requests>=2.31.0
+websocket-client>=1.7.0
 yfinance>=0.2.40
 pytest>=7.4.4
 httpx>=0.26.0
