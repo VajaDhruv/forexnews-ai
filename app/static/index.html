@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#06b6d4" />
+  <title>ForexNews AI — All-News Forex Market Reaction & Intelligence System</title>
+  <link rel="manifest" href="/static/manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="/static/icon.svg" />
+  <link rel="stylesheet" href="/static/css/styles.css?v=2.2" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">FX</div>
+        <div>
+          <div class="brand-title">ForexNews AI</div>
+          <div class="brand-sub">Reaction Intelligence</div>
+        </div>
+      </div>
+
+      <nav class="nav-list" id="nav-list">
+        <button class="nav-item active" data-module="command-center">1. AI Command Center</button>
+        <button class="nav-item" data-module="news-intelligence">2. Global News Intel</button>
+        <button class="nav-item" data-module="erfe-lab">3. Event Reaction DNA Lab</button>
+        <button class="nav-item" data-module="cross-currency">4. Cross-Currency Network</button>
+        <button class="nav-item" data-module="prediction-studio">5. AI Prediction Studio</button>
+        <button class="nav-item" data-module="reaction-replay">6. Market Reaction Replay</button>
+        <button class="nav-item" data-module="audit-lab">7. Prediction Audit Lab</button>
+        <button class="nav-item" data-module="news-explainer">8. AI News Explainer</button>
+        <button class="nav-item" data-module="watchlist">9. Watchlist & Alerts</button>
+        <button class="nav-item" data-module="system-health">10. Data & Model Health</button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div>ERFE Engine v2.0 Live</div>
+        <div>B.Tech IT Major Project 2</div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <h1 class="page-title" id="page-title">AI Command Center</h1>
+          <span class="pill pill-cyan" id="mode-badge">MODE: DEMO</span>
+          <span class="pill pill-green" id="market-badge">MARKET: CHECKING...</span>
+        </div>
+        <div class="topbar-right">
+          <span class="pill" id="session-badge">Sessions: --</span>
+          <button class="btn btn-sm" id="btn-show-qr">Mobile QR</button>
+          <a class="btn btn-sm" href="/download/apk" download="ForexNewsAI.apk" id="btn-download-apk">Download Android APK</a>
+          <button class="btn btn-primary btn-sm" id="btn-demo-mode">Professor Demo Mode</button>
+        </div>
+      </header>
+
+      <div class="live-ticker-bar" id="live-ticker-bar">
+        <span class="text-muted mono" style="font-size:11px;">Connecting 1s live feed...</span>
+      </div>
+
+      <section class="demo-banner hidden" id="demo-banner">
+        <div>
+          <strong class="text-cyan" id="demo-step-title">Professor Demo Mode</strong>
+          <div class="text-muted" id="demo-step-note" style="font-size:12.5px;"></div>
+        </div>
+        <div class="toolbar">
+          <button class="btn btn-sm" id="btn-demo-prev">Prev</button>
+          <button class="btn btn-sm btn-primary" id="btn-demo-next">Next Step</button>
+          <button class="btn btn-sm" id="btn-demo-exit">Exit Demo</button>
+        </div>
+      </section>
+
+      <section class="workspace" id="workspace">
+        <div class="state-box">Initializing ForexNews AI Command Center...</div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="mobile-nav" id="mobile-nav">
+    <button class="mobile-nav-btn active" data-module="command-center">Home</button>
+    <button class="mobile-nav-btn" data-module="news-intelligence">News</button>
+    <button class="mobile-nav-btn" data-module="erfe-lab">DNA Lab</button>
+    <button class="mobile-nav-btn" data-module="prediction-studio">Predict</button>
+    <button class="mobile-nav-btn" data-module="news-explainer">Ask AI</button>
+  </nav>
+
+  <div class="modal-backdrop hidden" id="modal-backdrop">
+    <div class="modal-card" id="modal-card"></div>
+  </div>
+
+  <script type="text/javascript" src="https://s3.tradingview.com/tv.js"></script>
+  <script type="module" src="/static/js/app.js?v=2.7"></script>
+</body>
+</html>

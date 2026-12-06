@@ -1,0 +1,17 @@
+fastapi>=0.109.0
+uvicorn>=0.27.0
+SQLAlchemy>=2.0.25
+pydantic>=2.5.3
+pydantic-settings>=2.1.0
+python-dotenv>=1.0.0
+pandas>=2.1.0
+numpy>=1.26.0
+scikit-learn>=1.4.0
+xgboost>=2.0.0
+scipy>=1.11.4
+vaderSentiment>=3.3.2
+feedparser>=6.0.10
+requests>=2.31.0
+yfinance>=0.2.40
+pytest>=7.4.4
+httpx>=0.26.0
